@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>All Farmers</title>
+</head>
+<body>
+<h1>All Registered Farmers</h1>
+<ul>
+    <li th:each="farmer : ${farmers}" th:text="${farmer.name}"></li>
+</ul>
+<a href="/static">Go back</a>
+</body>
+</html>

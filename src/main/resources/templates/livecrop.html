@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Live Crop Updates</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="container mt-5">
+<h2 class="mb-4">🌾 Live Crop Updates</h2>
+<!-- ✅ Success message if present -->
+<div th:if="${message}" class="alert alert-success" role="alert">
+    <span th:text="${message}"></span>
+</div>
+
+
+<form th:action="@{/livecrop}" method="post">
+    <div class="mb-3">
+        <label for="cropName" class="form-label">Crop Name</label>
+        <input type="text" class="form-control" id="cropName" name="cropName" required>
+    </div>
+    <div class="mb-3">
+        <label for="growthStage" class="form-label">Growth Stage</label>
+        <input type="text" class="form-control" id="growthStage" name="growthStage" required>
+    </div>
+    <div class="mb-3">
+        <label for="remarks" class="form-label">Remarks / Issues</label>
+        <textarea class="form-control" id="remarks" name="remarks" rows="3"></textarea>
+    </div>
+    <button type="submit" class="btn btn-success">Submit Update</button>
+</form>
+</body>
+</html>

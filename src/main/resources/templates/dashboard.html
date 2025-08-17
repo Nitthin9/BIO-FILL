@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Dashboard · Bio-Fill Farmers</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body>
+<div class="nav">
+    <div>🌾 Bio-Fill Farmers</div>
+    <a href="/logout">Logout</a>
+</div>
+
+<div class="container">
+    <h1 th:text="'Hello, ' + ${name} + ' 👋'">Hello, Farmer 👋</h1>
+
+    <div class="grid cols-3">
+        <div class="card">
+            <h2>🌱 Soil pH</h2>
+            <div class="value" th:text="${soilPH}">6.8</div>
+            <div class="muted">Ideal: 6.0–7.5</div>
+        </div>
+        <div class="card">
+            <h2>☀️ Weather</h2>
+            <div class="value" th:text="${weather}">⛅ 31°C</div>
+            <div class="muted">Light winds</div>
+        </div>
+        <div class="card">
+            <h2>🩺 Crop Health</h2>
+            <div class="value" th:text="${cropHealth}">👍 Good</div>
+            <div class="muted">No alerts</div>
+        </div>
+    </div>
+
+    <div class="grid cols-2" style="margin-top:16px;">
+        <div class="card">
+            <h2>🚜 Fertilizer Delivery</h2>
+            <div class="value">Last: <span th:text="${lastDelivery}">2025-08-10</span></div>
+            <div class="value">Next: <span th:text="${nextDelivery}">2025-08-25</span></div>
+        </div>
+        <div class="card">
+            <h2>🤖 Bio-field Smart Recommendation</h2>
+            <div class="value" th:text="${recommendation}">
+                Apply bio-fertilizer in 2 days; drip irrigation 40 mins.
+            </div>
+            <div><a class="link" href="/crop">View crop plan →</a></div>
+        </div>
+    </div>
+
+    <div class="grid cols-2" style="margin-top:16px;">
+        <div class="card">
+            <h2>🌍 Carbon Credits</h2>
+            <div class="value" th:text="${carbonCredits}">Est. 2.4 tCO₂e</div>
+            <div class="muted">Projection this season</div>
+        </div>
+        <div class="card">
+            <h2>🗓 Next Crop Planning</h2>
+            <div class="value" th:text="${nextCrop}">Wheat → consider Rice (Kharif)</div>
+            <div class="muted">Based on rainfall & market</div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
